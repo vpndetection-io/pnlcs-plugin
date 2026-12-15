@@ -1,0 +1,26 @@
+{
+    "name": "vpndetection/pnlcs-plugin",
+    "description": "The official VPNDetection add-on for pnlcs.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "vpndetection/vpndetection": "*"
+    },
+    "require-dev": {
+        "guzzlehttp/guzzle": "~7.17.0",
+        "phpunit/phpunit": "^12.0 || ^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Addons\\VPNDetection\\": "src/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.4.99"
+        },
+        "platform-check": false
+    }
+}
