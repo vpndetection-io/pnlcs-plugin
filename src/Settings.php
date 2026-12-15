@@ -12,13 +12,23 @@ final class Settings
         'vpn' => Verdict::REFUSE,
         'tor' => Verdict::REFUSE,
         'relay' => Verdict::ALLOW,
+        'pubproxy' => Verdict::ALLOW,
+        'resproxy' => Verdict::ALLOW,
+        'mobproxy' => Verdict::ALLOW,
+        'dcproxy' => Verdict::ALLOW,
+        'ispproxy' => Verdict::ALLOW,
         'hosting' => Verdict::ALLOW,
     ];
     private const LABELS = [
         'vpn' => 'VPN',
         'tor' => 'Tor',
         'relay' => 'Privacy relay (iCloud Private Relay and the like)',
-        'hosting' => 'Hosting or datacenter address',
+        'pubproxy' => 'Public proxy (needs a paid plan)',
+        'resproxy' => 'Residential proxy (needs a paid plan)',
+        'mobproxy' => 'Mobile proxy (needs a paid plan)',
+        'dcproxy' => 'Datacenter proxy (needs a paid plan)',
+        'ispproxy' => 'ISP proxy (needs a paid plan)',
+        'hosting' => 'Hosting or datacenter address (needs a paid plan)',
     ];
     private const MESSAGE = "We can't accept this order from your current connection. "
         . 'Turn off your VPN or proxy and try again, or contact us.';

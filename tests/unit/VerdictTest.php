@@ -34,6 +34,21 @@ final class VerdictTest extends TestCase
         self::assertFalse($verdict->clean());
     }
 
+    public function testAnAllowedRelayIsNotJudgedOnItsHostingNetwork(): void
+    {
+        $actions = ['relay' => Verdict::ALLOW, 'hosting' => Verdict::REFUSE, 'dcproxy' => Verdict::REFUSE];
+        $verdict = Verdict::judge($actions, ['relay' => true, 'hosting' => true, 'dcproxy' => true]);
+        self::assertFalse($verdict->refused);
+        self::assertTrue($verdict->clean());
+    }
+
+    public function testHostingStillRefusesAnAddressThatIsNoRelay(): void
+    {
+        $actions = ['relay' => Verdict::ALLOW, 'hosting' => Verdict::REFUSE];
+        $verdict = Verdict::judge($actions, ['relay' => false, 'hosting' => true]);
+        self::assertSame(['hosting'], $verdict->refusedFor);
+    }
+
     public function testAFailedLookupLetsTheVisitorThrough(): void
     {
         $verdict = Verdict::failed('timed out');

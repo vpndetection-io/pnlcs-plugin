@@ -15,6 +15,8 @@ final class Verdict
 {
     public const REFUSE = 'refuse';
     public const ALLOW = 'allow';
+    /** What a relay's answer isn't judged on: its shared exits sit on hosting networks. */
+    private const NOT_FOR_RELAYS = ['hosting', 'pubproxy', 'resproxy', 'mobproxy', 'dcproxy', 'ispproxy'];
 
     /**
      * @param list<string> $refusedFor the signals that refused, in the order the operator listed them
@@ -36,8 +38,9 @@ final class Verdict
     {
         $refusedFor = [];
         $unchecked = [];
+        $spared = ($flags['relay'] ?? false) === true && ($actions['relay'] ?? self::ALLOW) !== self::REFUSE;
         foreach ($actions as $signal => $action) {
-            if ($action !== self::REFUSE) {
+            if ($action !== self::REFUSE || ($spared && in_array($signal, self::NOT_FOR_RELAYS, true))) {
                 continue;
             }
             $flag = $flags[$signal] ?? null;
