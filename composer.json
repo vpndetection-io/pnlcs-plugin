@@ -5,7 +5,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.4",
-        "vpndetection/vpndetection": "*"
+        "vpndetection/vpndetection": "^5.2"
     },
     "require-dev": {
         "guzzlehttp/guzzle": "~7.17.0",
