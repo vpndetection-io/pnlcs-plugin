@@ -27,6 +27,17 @@ final class ClientAddressTest extends TestCase
         self::assertSame('2001:db8::7', ClientAddress::from($server, ['2400:cb00::/32']));
     }
 
+    public function testCloudflaresHeaderFromAnotherListedProxyIsIgnored(): void
+    {
+        // nginx's stock proxy_pass appends its peer to X-Forwarded-For and passes CF-Connecting-IP as sent.
+        $server = [
+            'REMOTE_ADDR' => '127.0.0.1',
+            'HTTP_X_FORWARDED_FOR' => '185.220.101.1',
+            'HTTP_CF_CONNECTING_IP' => '81.2.69.142',
+        ];
+        self::assertSame('185.220.101.1', ClientAddress::from($server, ClientAddress::parse('127.0.0.1')));
+    }
+
     public function testAGarbledHopFallsBackToThePeer(): void
     {
         $server = ['REMOTE_ADDR' => '10.0.0.2', 'HTTP_X_FORWARDED_FOR' => 'not-an-address'];

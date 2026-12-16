@@ -6,7 +6,8 @@ namespace Modules\Addons\VPNDetection;
 
 /**
  * The visitor's address, read from the connection and believed from a forwarding header only when
- * the connection is a proxy the operator listed.
+ * the connection is a proxy the operator listed: `CF-Connecting-IP` from Cloudflare's edge alone, since
+ * any other proxy passes the header on as the visitor sent it, and `X-Forwarded-For` from the rest.
  *
  * pnlcs trusts every proxy for `X-Forwarded-For`, so the panel's own `request()->ip()` is whatever a
  * visitor sends. This reads `REMOTE_ADDR` instead.
@@ -24,7 +25,7 @@ final class ClientAddress
             return $peer;
         }
         $connecting = self::valid(trim((string) ($server['HTTP_CF_CONNECTING_IP'] ?? '')));
-        if ($connecting !== null) {
+        if ($connecting !== null && self::listed($peer, Ranges::CLOUDFLARE)) {
             return $connecting;
         }
         // The nearest address a listed proxy did not add is the visitor's.
