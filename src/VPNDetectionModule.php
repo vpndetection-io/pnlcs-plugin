@@ -13,7 +13,7 @@ require_once __DIR__ . '/vendor/autoload.php';
 
 final class VPNDetectionModule implements AddonModuleInterface
 {
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.0.1';
     /** The key pnlcs stores the add-on's state and settings under. */
     public const NAME = 'vpndetection';
 

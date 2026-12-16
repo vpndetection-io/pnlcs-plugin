@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.0.1 - 2026-12-16
+
+### Fixes
+
+- Believe `CF-Connecting-IP` only from Cloudflare's own addresses, and read `X-Forwarded-For` from every other listed proxy ([`d952f22`](https://github.com/vpndetection-io/pnlcs-plugin/commit/d952f226209e11582e4fc9838f00b640ad994ddd))
+
 ## 1.0.0 - 2026-12-15
 
 ### Features
