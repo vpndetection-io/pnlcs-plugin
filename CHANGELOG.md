@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.0 - 2026-12-17
+
+### Features
+
+- Flag sign-ups from a refused address with a staff note ([`4a905c3`](https://github.com/vpndetection-io/pnlcs-plugin/commit/4a905c3cc45533c48d53d898dfd955dfc991e3c8))
+- List each checkout and sign-up verdict on the add-on's page ([`75bbd4c`](https://github.com/vpndetection-io/pnlcs-plugin/commit/75bbd4cfe9b6c25b086b5db8e5838edf66274651))
+
 ## 1.0.1 - 2026-12-16
 
 ### Fixes
