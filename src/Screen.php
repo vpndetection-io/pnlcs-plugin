@@ -46,6 +46,38 @@ final class Screen
         return $verdict->refused ? Settings::message($settings) : null;
     }
 
+    /**
+     * The staff note flagging a new account, or null to leave it as it is.
+     *
+     * @param array<string, mixed> $settings the add-on's stored settings
+     * @param array<string, mixed> $server the request's `$_SERVER`
+     */
+    public static function signup(array $settings, array $server): ?string
+    {
+        $address = ClientAddress::from($server, ClientAddress::parse((string) ($settings['trusted_proxies'] ?? '')));
+        if ($address === null) {
+            return null;
+        }
+        $verdict = self::judge($settings, $address);
+        $tag = "VPNDetection: {$address}";
+        if ($verdict->error !== null) {
+            Log::error("{$tag}'s sign-up went unchecked: {$verdict->error}");
+            return null;
+        }
+        if (!$verdict->refused) {
+            return null;
+        }
+        Log::warning("{$tag}'s sign-up flagged: " . implode(', ', $verdict->refusedFor));
+        return self::note($address, $verdict->refusedFor);
+    }
+
+    /** @param list<string> $signals the signals that flagged the sign-up */
+    public static function note(string $address, array $signals): string
+    {
+        $names = implode(', ', array_map(Settings::name(...), $signals));
+        return "VPNDetection: this account was opened from {$address}, flagged as {$names}.";
+    }
+
     /** @param array<string, mixed> $settings */
     private static function judge(array $settings, string $address): Verdict
     {

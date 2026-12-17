@@ -62,7 +62,26 @@ final class Settings
             'type' => 'text',
             'default' => self::MESSAGE,
         ];
+        $fields[] = [
+            'name' => 'flag_signups',
+            'label' => 'Flag sign-ups: a new account opened from an address these rules refuse gets a sticky '
+                . 'staff note. The account is never refused, since it exists before the add-on sees it',
+            'type' => 'checkbox',
+            'default' => '0',
+        ];
         return $fields;
+    }
+
+    /** @param array<string, mixed> $settings */
+    public static function flagSignups(array $settings): bool
+    {
+        return (string) ($settings['flag_signups'] ?? '0') === '1';
+    }
+
+    /** A signal's name for a staff note: its label without what it needs. */
+    public static function name(string $signal): string
+    {
+        return preg_replace('/ \(.*\)$/', '', self::LABELS[$signal] ?? $signal);
     }
 
     /**
