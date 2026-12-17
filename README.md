@@ -3,7 +3,7 @@
 [![release](https://img.shields.io/github/v/release/vpndetection-io/pnlcs-plugin)](CHANGELOG.md)
 [![license](https://img.shields.io/github/license/vpndetection-io/pnlcs-plugin)](LICENSE)
 
-The official [VPNDetection](https://vpndetection.io) add-on for [pnlcs](https://github.com/Panelica/pnlcs), the open-source billing panel for hosting companies. It checks the visitor's IP address at checkout and refuses the order when it comes from a VPN or Tor.
+The official [VPNDetection](https://vpndetection.io) add-on for [pnlcs](https://github.com/Panelica/pnlcs), the open-source billing panel for hosting companies. It checks the visitor's IP address at checkout and refuses the order when it comes from a VPN or Tor. With Flag sign-ups ticked, it also puts a staff note on a new account opened from one. Its page under Extensions lists each address it checked and what it decided.
 
 ## Getting Started
 
@@ -11,7 +11,7 @@ Download `vpndetection-pnlcs-<version>.zip` from the [latest release](https://gi
 
 ## What it sends
 
-At each checkout the add-on sends the visitor's IP address to the VPNDetection API at `https://api.vpndetection.io`, and nothing else about the order. Our terms are at https://vpndetection.io/terms and our privacy policy at https://vpndetection.io/privacy.
+At each checkout, and at each sign-up when Flag sign-ups is ticked, the add-on sends the visitor's IP address to the VPNDetection API at `https://api.vpndetection.io`, and nothing else about the order or the account. Our terms are at https://vpndetection.io/terms and our privacy policy at https://vpndetection.io/privacy.
 
 ## Building from source
 

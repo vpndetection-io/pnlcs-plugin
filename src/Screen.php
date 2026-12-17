@@ -34,7 +34,7 @@ final class Screen
         if ($address === null) {
             return null;
         }
-        $verdict = self::judge($settings, $address);
+        $verdict = self::judge($settings, $address, 'checkout');
         $tag = "VPNDetection: {$address}";
         if ($verdict->error !== null) {
             Log::error("{$tag} went through unchecked: {$verdict->error}");
@@ -58,7 +58,7 @@ final class Screen
         if ($address === null) {
             return null;
         }
-        $verdict = self::judge($settings, $address);
+        $verdict = self::judge($settings, $address, 'signup');
         $tag = "VPNDetection: {$address}";
         if ($verdict->error !== null) {
             Log::error("{$tag}'s sign-up went unchecked: {$verdict->error}");
@@ -78,20 +78,47 @@ final class Screen
         return "VPNDetection: this account was opened from {$address}, flagged as {$names}.";
     }
 
-    /** @param array<string, mixed> $settings */
-    private static function judge(array $settings, string $address): Verdict
+    /**
+     * Looks the address up, judges the answer and records the verdict for the admin page.
+     *
+     * @param array<string, mixed> $settings
+     * @param string $kind `checkout` or `signup`
+     */
+    private static function judge(array $settings, string $address, string $kind): Verdict
     {
         $actions = Settings::actions($settings);
         try {
             $result = self::client($settings)->lookup($address);
         } catch (Throwable $e) {
-            return Verdict::failed($e->getMessage());
+            $verdict = Verdict::failed($e->getMessage());
+            Verdicts::record($kind, $address, $verdict, [], null);
+            return $verdict;
         }
         $flags = [];
         foreach (array_keys($actions) as $signal) {
             $flags[$signal] = $result->{'is' . ucfirst($signal)} ?? null;
         }
-        return Verdict::judge($actions, $flags);
+        $verdict = Verdict::judge($actions, $flags);
+        $flagged = array_keys(array_filter($flags, static fn (?bool $flag): bool => $flag === true));
+        Verdicts::record($kind, $address, $verdict, $flagged, self::provider($result, $flagged));
+        return $verdict;
+    }
+
+    /**
+     * The provider the first flagged signal names, by its catalog name where it has one.
+     *
+     * @param list<string> $flagged
+     */
+    private static function provider(object $result, array $flagged): ?string
+    {
+        foreach ($flagged as $signal) {
+            $detail = $result->{$signal} ?? null;
+            $name = ($detail->providerName ?? '') ?: ($detail->provider ?? '');
+            if (is_string($name) && $name !== '') {
+                return $name;
+            }
+        }
+        return null;
     }
 
     /** @param array<string, mixed> $settings */

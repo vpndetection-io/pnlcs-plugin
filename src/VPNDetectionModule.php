@@ -6,6 +6,7 @@ namespace Modules\Addons\VPNDetection;
 
 use App\Contracts\AddonModuleInterface;
 use Illuminate\Http\Request;
+use Throwable;
 
 // The panel loads this file by name, then hooks.php while the add-on is on; the add-on's classes and
 // its scoped SDK come from its own autoloader.
@@ -29,7 +30,7 @@ final class VPNDetectionModule implements AddonModuleInterface
 
     public function getDescription(): string
     {
-        return 'Screens each checkout by the visitor\'s IP address with VPNDetection.';
+        return 'Screens each checkout, and flags sign-ups if you ask, by the visitor\'s IP address with VPNDetection.';
     }
 
     public function getVersion(): string
@@ -44,7 +45,7 @@ final class VPNDetectionModule implements AddonModuleInterface
 
     public function activate(): array
     {
-        return ['success' => true, 'message' => 'VPNDetection is on.'];
+        return ['success' => true, 'message' => self::withTable('VPNDetection is on.')];
     }
 
     public function deactivate(): array
@@ -54,7 +55,12 @@ final class VPNDetectionModule implements AddonModuleInterface
 
     public function output(Request $request): string
     {
-        return '<p>' . e($this->getDescription()) . '</p>';
+        try {
+            $list = Verdicts::html(Verdicts::recent());
+        } catch (Throwable $e) {
+            $list = '<p>' . e("The verdicts can't be read: {$e->getMessage()}") . '</p>';
+        }
+        return '<p>' . e($this->getDescription()) . '</p>' . $list;
     }
 
     public function sidebar(): array
@@ -69,6 +75,13 @@ final class VPNDetectionModule implements AddonModuleInterface
 
     public function upgrade(string $fromVersion): array
     {
-        return ['success' => true, 'message' => "VPNDetection upgraded from {$fromVersion}."];
+        return ['success' => true, 'message' => self::withTable("VPNDetection upgraded from {$fromVersion}.")];
+    }
+
+    /** The verdicts table is made on activation and upgrade; without it the add-on still screens. */
+    private static function withTable(string $message): string
+    {
+        $error = Verdicts::install();
+        return $error === null ? $message : "{$message} Its verdicts page has no table: {$error}";
     }
 }
