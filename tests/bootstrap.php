@@ -5,5 +5,8 @@
 
 declare(strict_types=1);
 
-require dirname(__DIR__) . '/vendor/autoload.php';
+// The dev install holds the SDK under its own namespace too, as no panel does: a name the build failed to move
+// would find its class there, and pass here what fails a lookup in the panel.
+(require dirname(__DIR__) . '/vendor/autoload.php')->setPsr4('VPNDetection\\', []);
 require glob(dirname(__DIR__) . '/dist/*/vendor/autoload.php')[0];
+require __DIR__ . '/panel.php';

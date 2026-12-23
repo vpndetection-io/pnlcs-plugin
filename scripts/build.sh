@@ -84,9 +84,16 @@ rm "${out}/composer.json"
 cp "${work}/install/vendor/composer/installed.php" "${work}/install/vendor/composer/InstalledVersions.php" \
     "${out}/vendor/composer/"
 
-# Nothing of the SDK may still be named as itself, and nothing of Guzzle or PSR may ship.
-unscoped="$(grep -rlP "^namespace ${NAMESPACE}(;|\\\\(?!Pnlcs\\\\Vendor))" "${out}/vendor" --include='*.php' || true)"
-[ -z "$unscoped" ] || { echo "these SDK files kept their own namespace:" >&2; echo "$unscoped" >&2; exit 1; }
+# Nothing of the SDK may still be named as itself, in a string or a comment either: it holds the types it
+# reads an answer by as strings, and one naming a class that moved fails the lookup. And nothing of Guzzle or
+# PSR may ship.
+unscoped="$(grep -rnoP "^namespace ${NAMESPACE};|(?<![\w\\\\])\\\\*(?!${NAMESPACE}\\\\+Pnlcs\\\\)${NAMESPACE}\\\\[A-Z\\\\][\w\\\\]*" \
+    "${out}/vendor" --include='*.php' || true)"
+if [ -n "$unscoped" ] ; then
+    echo "these SDK files still name a class by the namespace it moved from:" >&2
+    head -20 <<< "$unscoped" >&2
+    exit 1
+fi
 shipped="$(find "${out}/vendor" -mindepth 1 -maxdepth 1 -type d ! -name composer ! -name "${SDK%%/*}")"
 [ -z "$shipped" ] || { echo "the add-on ships packages the panel already has: ${shipped}" >&2; exit 1; }
 
