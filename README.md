@@ -41,7 +41,7 @@ Orders are listed even when nothing is refused. So set **VPN** and **Tor** to **
 | **Message a refused visitor reads** | the sentence above | what the checkout page says |
 | **Flag sign-ups** | off | marks new accounts, and never refuses one |
 
-**If Cloudflare or another proxy stands in front of the panel, fill in Trusted proxies first.** Until then the add-on sees the proxy's address on every order, and every order passes. Once Cloudflare's ranges are listed, it takes the customer's address from `CF-Connecting-IP`, and behind any other proxy you list, from `X-Forwarded-For`. It ignores these headers from everyone else, so nobody can order under an address they made up.
+**If Cloudflare or another proxy stands in front of the panel, fill in Trusted proxies first.** Until then the add-on sees the proxy's address on every order, and every order passes. List each proxy on the way, one on your own server or in Docker included, since the add-on starts from whichever connects to the panel. Where Cloudflare connects to it and its ranges are listed, the customer's address comes from `CF-Connecting-IP`, and behind any other proxy you list, from `X-Forwarded-For`. It ignores these headers from everyone else, so nobody can order under an address they made up.
 
 A residential or mobile proxy runs through some household's line or somebody's phone, and the next person on that address may be a real customer. Refuse on those two last, if at all ([who shares an address](https://docs.vpndetection.io/guides/relays?utm_source=readme&utm_medium=referral&utm_campaign=pnlcs-plugin)).
 
