@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.5 - 2026-12-23
+
+### Fixes
+
+- Screen addresses that run a web server, on a paid plan that answers which do: a VPN or Tor order from one went through as Not checked, and a sign-up went unflagged ([`2f4b6d5`](https://github.com/vpndetection-io/pnlcs-plugin/commit/2f4b6d58a66d2d07e8e197fc1a928b72d43030f2))
+
 ## 1.1.4 - 2026-12-23
 
 ### Fixes
