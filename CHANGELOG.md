@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.6 - 2026-12-24
+
+### Fixes
+
+- Bundle vpndetection 5.3.0 ([`8cdba2c`](https://github.com/vpndetection-io/pnlcs-plugin/commit/8cdba2cb17d69f48addf312676ca09649889287c))
+
 ## 1.1.5 - 2026-12-23
 
 ### Fixes
