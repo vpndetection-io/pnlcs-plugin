@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.9 - 2026-12-27
+
+### Fixes
+
+- Bundle vpndetection 5.4.3, which keeps your API key out of error dumps ([`074babc`](https://github.com/vpndetection-io/pnlcs-plugin/commit/074babc57162382144ea307e289b1a65e72ea6f7))
+
 ## 1.1.8 - 2026-12-26
 
 ### Fixes
