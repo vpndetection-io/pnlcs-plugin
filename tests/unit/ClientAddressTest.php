@@ -52,6 +52,16 @@ final class ClientAddressTest extends TestCase
         self::assertSame('10.0.0.2', $from('198.51.100.1, []:0'));
     }
 
+    public function testAnIpv4AddressWrittenAsIpv6IsTheIpv4One(): void
+    {
+        $server = ['REMOTE_ADDR' => '::ffff:10.0.0.2', 'HTTP_X_FORWARDED_FOR' => '192.0.2.9:52110, [::ffff:10.0.0.5]:443'];
+        foreach (['10.0.0.0/8', '::ffff:10.0.0.0/104'] as $proxies) {
+            self::assertSame('192.0.2.9', ClientAddress::from($server, [$proxies]), $proxies);
+        }
+        self::assertSame('192.0.2.9', ClientAddress::from(['REMOTE_ADDR' => '::ffff:192.0.2.9'], []));
+        self::assertSame('10.0.0.5', ClientAddress::from($server, ['::ffff:10.0.0.2']));
+    }
+
     public function testAGarbledHopFallsBackToThePeer(): void
     {
         $server = ['REMOTE_ADDR' => '10.0.0.2', 'HTTP_X_FORWARDED_FOR' => 'not-an-address'];

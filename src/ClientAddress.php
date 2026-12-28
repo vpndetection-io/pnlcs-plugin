@@ -63,9 +63,19 @@ final class ClientAddress
         return preg_match($written, $entry, $match) === 1 ? ($match[2] ?? $match[1]) : $entry;
     }
 
+    /** A server listening on IPv4 and IPv6 at once writes an IPv4 address as `::ffff:203.0.113.7`: read as the IPv4 one. */
     private static function valid(string $address): ?string
     {
-        return filter_var($address, FILTER_VALIDATE_IP) === false ? null : $address;
+        if (filter_var($address, FILTER_VALIDATE_IP) === false) {
+            return null;
+        }
+        $packed = inet_pton($address);
+        return self::isMapped($packed) ? inet_ntop(substr($packed, 12)) : $address;
+    }
+
+    private static function isMapped(string $packed): bool
+    {
+        return strlen($packed) === 16 && str_starts_with($packed, str_repeat("\0", 10) . "\xff\xff");
     }
 
     /** @param list<string> $trusted */
@@ -103,11 +113,12 @@ final class ClientAddress
             return null;
         }
         $max = strlen($packed) * 8;
-        if ($bits === null) {
-            return [$packed, $max];
-        }
+        $bits ??= (string) $max;
         if (!ctype_digit($bits) || (int) $bits > $max) {
             return null;
+        }
+        if (self::isMapped($packed) && (int) $bits >= 96) {
+            return [substr($packed, 12), (int) $bits - 96];
         }
         return [$packed, (int) $bits];
     }
