@@ -2,6 +2,13 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.10 - 2026-12-28
+
+### Fixes
+
+- Check visitors behind a proxy that writes their address with its port, such as Azure's Application Gateway: the add-on checked the proxy instead, and let everybody through ([`2b05657`](https://github.com/vpndetection-io/pnlcs-plugin/commit/2b056575cf93ba6d2812625c391252d0ace29e50))
+- Recognize a trusted proxy on a server that writes IPv4 addresses as IPv6, such as `::ffff:10.0.0.2`: the add-on checked the proxy there too ([`d138caf`](https://github.com/vpndetection-io/pnlcs-plugin/commit/d138cafae7aecad2608ecc72302d8b17a9addef8))
+
 ## 1.1.9 - 2026-12-27
 
 ### Fixes
