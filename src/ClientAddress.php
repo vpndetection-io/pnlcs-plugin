@@ -31,7 +31,7 @@ final class ClientAddress
         // The nearest address a listed proxy did not add is the visitor's.
         $hops = array_reverse(array_map('trim', explode(',', (string) ($server['HTTP_X_FORWARDED_FOR'] ?? ''))));
         foreach ($hops as $hop) {
-            $hop = self::valid($hop);
+            $hop = self::valid(self::withoutPort($hop));
             if ($hop === null) {
                 return $peer;
             }
@@ -51,6 +51,16 @@ final class ClientAddress
     {
         $entries = preg_split('/[\s,]+/', $setting, -1, PREG_SPLIT_NO_EMPTY) ?: [];
         return array_values(array_filter($entries, static fn (string $e): bool => self::range($e) !== null));
+    }
+
+    /**
+     * The address in one entry of `X-Forwarded-For`, which some proxies, Azure's Application Gateway among them, write
+     * with a port, and an IPv6 one in brackets.
+     */
+    private static function withoutPort(string $entry): string
+    {
+        $written = '/^(?:\[([^\]]+)\](?::\d+)?|(\d+(?:\.\d+){3}):\d+)$/';
+        return preg_match($written, $entry, $match) === 1 ? ($match[2] ?? $match[1]) : $entry;
     }
 
     private static function valid(string $address): ?string

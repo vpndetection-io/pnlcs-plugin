@@ -38,6 +38,20 @@ final class ClientAddressTest extends TestCase
         self::assertSame('185.220.101.1', ClientAddress::from($server, ClientAddress::parse('127.0.0.1')));
     }
 
+    public function testAHopWrittenWithItsPortIsReadWithoutIt(): void
+    {
+        $from = static fn (string $forwarded): ?string => ClientAddress::from(
+            ['REMOTE_ADDR' => '10.0.0.2', 'HTTP_X_FORWARDED_FOR' => $forwarded],
+            ['10.0.0.0/8'],
+        );
+        self::assertSame('192.0.2.9', $from('198.51.100.1, 192.0.2.9:52110, 10.0.0.5:443'));
+        self::assertSame('2001:db8::1', $from('[2001:db8::1]:52110'));
+        self::assertSame('2001:db8::1', $from('[2001:db8::1]'));
+        self::assertSame('2001:db8::1', $from('2001:db8::1'));
+        // An entry with no address never gives way to the one before it, which a visitor can write.
+        self::assertSame('10.0.0.2', $from('198.51.100.1, []:0'));
+    }
+
     public function testAGarbledHopFallsBackToThePeer(): void
     {
         $server = ['REMOTE_ADDR' => '10.0.0.2', 'HTTP_X_FORWARDED_FOR' => 'not-an-address'];
