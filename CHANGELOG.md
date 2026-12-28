@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.11 - 2026-12-28
+
+### Fixes
+
+- Bundle vpndetection 5.5.0, which refuses an API address that no request could be sent to ([`e0880d9`](https://github.com/vpndetection-io/pnlcs-plugin/commit/e0880d913e648275c3b87fb3e928623923c30ad3))
+
 ## 1.1.10 - 2026-12-28
 
 ### Fixes
