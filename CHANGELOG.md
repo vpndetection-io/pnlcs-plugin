@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.12 - 2026-12-29
+
+### Fixes
+
+- Bundle vpndetection 5.5.1, whose options written as JSON show neither your API key nor a login in the API address ([`a6b10ce`](https://github.com/vpndetection-io/pnlcs-plugin/commit/a6b10cec6ab7007747a9e8a1d8f54d8a364c7c41))
+
 ## 1.1.11 - 2026-12-28
 
 ### Fixes
