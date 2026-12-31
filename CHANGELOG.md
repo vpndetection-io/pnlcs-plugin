@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.13 - 2026-12-31
+
+### Fixes
+
+- Bundle vpndetection 5.5.2, which refuses an API address whose backslash or tab would send your key to another host ([`363d7af`](https://github.com/vpndetection-io/pnlcs-plugin/commit/363d7af6b221f831c6cc96ddd0f925c35c2f9b4a))
+
 ## 1.1.12 - 2026-12-29
 
 ### Fixes
