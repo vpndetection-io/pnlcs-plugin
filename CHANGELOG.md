@@ -2,6 +2,12 @@
 
 What each release changed for you, newest first. Each line is a commit's summary, linked to its full description and diff.
 
+## 1.1.14 - 2027-01-01
+
+### Fixes
+
+- Bundle vpndetection 5.6.0, the current release of our PHP library. The add-on decides as before and runs on the same panels ([`d2c76e8`](https://github.com/vpndetection-io/pnlcs-plugin/commit/d2c76e8427aede78c0f676abb45a75b7489cfe52))
+
 ## 1.1.13 - 2026-12-31
 
 ### Fixes
